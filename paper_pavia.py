@@ -67,20 +67,17 @@ def update(stage,step,m,ema,opt,d,p):
 @torch.no_grad()
 def sample(d,p):
  prior=N.GlobalTokenPrior().cuda().eval();prior.load_state_dict(load(MODEL/'layout/endpoint.pt')['ema']);scene,_,_=build('scene',p);scene.load_state_dict(load(MODEL/'scene/endpoint.pt')['ema']);scene.eval();detail=N.Net(64).cuda().eval();detail.load_state_dict(load(MODEL/'detail/endpoint.pt')['ema']);B=d['basis'].cuda();scale=d['scale'].cuda()[None,:,None,None];centers=d['centers'].cuda();abar=torch.cumprod(1-torch.linspace(.0001,.02,1000,device='cuda'),0);betas=torch.linspace(.0001,.02,1000,device='cuda');started=time.time();previous_seconds=read(O/'sampling_time.json')['seconds'] if (O/'sampling_time.json').exists() else 0.
- def timed():pass
  for first in range(0,64,8):
   dest=O/f'samples_{first:02d}.pt'
-  if dest.exists():assert False, 'Choose a clean run folder';continue
-  timed();torch.manual_seed(p['sample_seed']+first);n=8;tokens=torch.empty(n,0,device='cuda',dtype=torch.long)
+  if dest.exists():raise FileExistsError(dest)
+  torch.manual_seed(p['sample_seed']+first);n=8;tokens=torch.empty(n,0,device='cuda',dtype=torch.long)
   for pos in range(256):
    prev=torch.cat([torch.full((n,1),64,device='cuda'),tokens],1);prob=prior(prev)[:,-1].softmax(-1);tokens=torch.cat([tokens,torch.multinomial(prob,1)],1)
   coarse=centers[tokens].reshape(n,16,16,8).permute(0,3,1,2);coarse=F.interpolate(coarse,128,mode='nearest');a=float(scene.sqrt_alphas_cumprod_prev[1000]);x=a*coarse+(1-a*a)**.5*torch.randn_like(coarse)
   for t in range(999,-1,-1):
-   if t%50==0:timed()
    x=scene.p_sample(x,t)
   raw=1/9+torch.einsum('kc,nchw->nkhw',B,x*scale);base=N.env['project_box_sum1'](raw.permute(0,2,3,1).reshape(-1,9),0.).reshape(n,128,128,9).permute(0,3,1,2);parent=F.avg_pool2d(base,4);coeff=torch.randn(n,24,32,32,device='cuda')
   for t in range(999,-1,-1):
-   if t%100==0:timed()
    pred=detail(coeff,torch.full((n,),t,device='cuda',dtype=torch.long),parent);at=abar[t];prev=abar[t-1] if t>0 else torch.ones((),device='cuda');x0=(coeff-(1-at).sqrt()*pred)/at.sqrt();mean=(coeff-betas[t]/(1-at).sqrt()*pred)/(1-betas[t]).sqrt();var=betas[t]*(1-prev)/(1-at);coeff=mean+var.clamp_min(1e-20).sqrt()*torch.randn_like(coeff) if t>0 else x0
   c=coeff*d['coeff_std'].cuda()+d['coeff_mean'].cuda();reconstructed=N.synthesis(parent,c,B);residual=F.interpolate(reconstructed-F.interpolate(parent,64,mode='bilinear',align_corners=False),128,mode='bilinear',align_corners=False);raw=base+.5*residual;full=N.env['project_box_sum1'](raw.permute(0,2,3,1).reshape(-1,9),0.).reshape(n,128,128,9).permute(0,3,1,2);assert torch.isfinite(full).all() and (full.sum(1)-1).abs().max()<3e-6;save(dest,dict(base=base.cpu(),full=full.cpu(),tokens=tokens.cpu(),base_z=x.cpu(),protocol_sha256=sha(R/'paper_assets/pavia.json')));status('sampling',completed=first+8,total=64)
  write('sampling_time.json',dict(seconds=previous_seconds+time.time()-started));write('sampling_complete.json',dict(status='COMPLETE_PAIRED64',samples_per_setting=64,external_inputs='random seeds only; coarse tokens internally sampled',source_test_access=False))
@@ -101,6 +98,7 @@ def evaluate(d,p):
   values=[];spectra=[];near=[]
   for i in range(64):
    x=torch.einsum('kb,nkhw->nbhw',endmembers,a[i:i+1]).clamp(0,1)[0].permute(1,2,0).numpy();values.append(descriptor(x));spectra.append(x.mean((0,1)));nearest=((d['train_a64']-F.avg_pool2d(a[i:i+1],2))**2).mean((1,2,3));near.append(float(nearest.min()))
+   if os.environ.get("SAVE_CUBES")=="1":np.save(O/f"{arm}_{i:02d}.npy",x)
   features[arm]=np.stack(values);metrics[arm]=dict(mean_spectral_L1=float(np.abs(np.mean(spectra,0)-np.mean(devmean,0)).mean()),min_nearest_train_a64_MSE=min(near),physical_min=float(a.min()),physical_sum_error=float((a.sum(1)-1).abs().max()))
  for view,bands in [('viewA',[60,35,10]),('viewB',[85,50,18])]:
   for page in range(8):

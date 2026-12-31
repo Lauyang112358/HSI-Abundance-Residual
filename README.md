@@ -39,7 +39,7 @@ python paper_pavia.py sample --run runs/frozen
 python paper_pavia.py score --run runs/frozen
 ```
 
-`score-cache` 从归档样本和实测场景重新提取特征并核对指标。本机 64 对样本的汇总指标通过校验。后两条命令独立生成并计算 `runs/frozen/scores.json`。从论文训练目标重新训练时按以下顺序执行。
+`score-cache` 从归档样本和实测场景重新提取特征并核对指标。本机 64 对样本的汇总指标通过校验。在评分时设置环境变量 `SAVE_CUBES=1` 可逐幅保存合成的高光谱数组。后两条命令独立生成并计算 `runs/frozen/scores.json`。从论文训练目标重新训练时按以下顺序执行。
 
 ```bash
 python paper_pavia.py train --run runs/fit

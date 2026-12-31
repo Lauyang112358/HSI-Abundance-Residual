@@ -5,3 +5,5 @@ scipy==1.17.1
 scikit-learn==1.9.0
 pillow==11.1.0
 matplotlib==3.10.9
+tqdm
+diffusers==0.35.1
