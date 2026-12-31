@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import sys
 import json
 import math
 import time
@@ -23,7 +24,8 @@ from chikusei_5e_affine_preflight import project_box_sum1
 
 HERE = Path(__file__).resolve().parent
 PROTOCOL = HERE / "psprd_p119_p46_independent_n64_protocol_20261003.json"
-OUT = HERE.parent / "runs/chikusei64"
+RETRAINED = '--trained' in sys.argv
+OUT = HERE.parent / ('runs/retrained64' if RETRAINED else 'runs/chikusei64')
 
 
 def sha(path: Path) -> str:
@@ -88,7 +90,14 @@ def main() -> None:
             expected = "cd6ebb6d5cb8078f8a984d7a72bae404a35f3207c90bb97b24cfb128a985b19e"
         assert sha(HERE / p[path_key]) == expected, path_key
 
+    if RETRAINED:
+        for key,stage in [('coarse_checkpoint','layout'),('refiner_checkpoint','scene'),('a64_checkpoint','detail')]:
+            path=HERE.parent/'runs/chikusei_training'/(stage+'.pt')
+            p[key]=str(path)
+            p[key+'_sha256']=sha(path)
+        p['weights_source']='local training'
     OUT.mkdir(parents=True)
+    write('resolved_protocol.json',p)
     started = time.perf_counter()
     torch.set_num_threads(2)
     write("status.json", {"stage": "preflight_complete", "elapsed_seconds": 0.0})

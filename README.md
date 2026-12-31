@@ -47,6 +47,19 @@ python paper_pavia.py sample --run runs/fit --trained
 python paper_pavia.py score --run runs/fit
 ```
 
-布局、基础丰度和细节三个阶段分别更新 3000、12800、3000 次。配置和划分见 [paper_assets](paper_assets)。本次未验证完整重训后的数值一致性。Chikusei 的历史分阶段训练脚本在 pipeline 内，部分依赖原实验目录。
+布局、基础丰度和细节三个阶段分别更新 3000、12800、3000 次。配置和划分见 [paper_assets](paper_assets)。本次未验证完整重训后的数值一致性。
+
+## 用 Chikusei 训练目标与码本重训
+
+在完成 abundance 和外部网络下载后分别运行以下命令。每个阶段独立读取冻结训练数据。新权重位于 `runs/chikusei_training`，生成结果写入 `runs/retrained64`，保留论文归档不变。
+
+```bash
+python train_chikusei.py layout
+python train_chikusei.py scene
+python train_chikusei.py detail
+python paper_chikusei.py --trained
+```
+
+该入口从已生成的训练目标开始，不包括上游解混及码本学习。
 
 如仅需检查安装，可单独使用 [快速检查](QUICKSTART.md)。
