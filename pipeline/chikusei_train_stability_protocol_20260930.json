@@ -1,0 +1,27 @@
+{
+  "status": "frozen_before_training",
+  "purpose": "200-update real-data stability and throughput check before any long Chikusei diffusion run",
+  "target_file": "chikusei_4d_targets_batched_20260930/targets.pt",
+  "projection_result": "chikusei_4d_projection_20260930/complete.json",
+  "train_coordinates": 805,
+  "patch_side": 128,
+  "seed": 93013,
+  "microbatch": 8,
+  "gradient_accumulation": 2,
+  "effective_batch": 16,
+  "updates": 200,
+  "network": "C321-style 4-channel U-Net base64, multipliers [1,2,4,8,8], 2 residual blocks, attention at16, dropout0.2, resized to128",
+  "objective": "unconditional epsilon L1 Gaussian diffusion, 2000 linear noise steps from 1e-6 to 1e-2",
+  "optimizer": "Adam learning rate 1e-4, gradient clipping norm1.0",
+  "ema": 0.9995,
+  "augmentation": "deterministic D4 on train targets",
+  "checkpoint_update": 200,
+  "stability_gate": {
+    "all_losses_finite": true,
+    "all_gradients_finite": true,
+    "peak_reserved_gib_max": 11.0,
+    "last_20_loss_over_first_20_max": 1.2,
+    "all_805_train_patches_eligible": true
+  },
+  "limits": "This does not establish generated image quality or convergence; only training viability. No sealed test access. Full 2k/60k training is a later stage with unchanged endpoints."
+}

@@ -1,0 +1,19 @@
+{
+  "status": "frozen_before_review",
+  "purpose": "Repair the physical-range failure found on all 36 development patches by applying the fixed end-of-decoder [0,1] spectral projection; evaluate its quality cost against 9E on the same patches",
+  "target_result": "chikusei_4d_targets_batched_20260930/complete.json",
+  "target_file": "chikusei_4d_targets_batched_20260930/targets.pt",
+  "coordinate_manifest": "chikusei_128_coordinates_20260930.json",
+  "decoder_change": "After bounded-affine 5E reconstruction, clip each normalized output band to [0,1]; no learning or dev-fitted parameter",
+  "comparison": "train-only 9E simplex oracle fitted previously, reevaluated on all 36 development patches",
+  "gate": {
+    "projected_5e_over_9e_dev_rmse_max": 1.25,
+    "projected_5e_sam_deg_max": 8.0,
+    "projected_5e_hf_ratio_min": 0.8,
+    "projected_5e_hf_ratio_max": 1.2,
+    "projected_5e_outside_unit_fraction_max": 0,
+    "projected_5e_worse_than_unprojected_rmse_max": 1.0001,
+    "all_finite": true
+  },
+  "limits": "This fixes a deterministic decoder constraint; oracle reconstruction is not unconditional generation. C141/Pavia test and Chikusei sealed test stay unopened."
+}

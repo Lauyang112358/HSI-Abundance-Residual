@@ -1,0 +1,64 @@
+{
+  "status": "frozen_before_sealed_test",
+  "purpose": "One-shot local matched Chikusei spatial-test evaluation after development selection and independent training-seed replication",
+  "coordinate_manifest": "chikusei_128_coordinates_20260930.json",
+  "source_scene": "assets/projects\\2026-09-28\\lidar-scrg-u-net-30-6m\\work\\data\\scene.npy",
+  "test_reference": "Each of nine frozen 256x256 parent blocks split into four nonoverlapping 128x128 patches, total36",
+  "generated_n": 64,
+  "feature_evaluator": "PCA16 fitted only on805 training z4 patches after adaptive16x16 pooling; identical implementation for every method",
+  "methods": [
+    "proposed_seed_main",
+    "proposed_seed_10111",
+    "proposed_seed_10112",
+    "direct4_full_ddpm_control",
+    "coarse_only_control",
+    "matched_direct5_ddpm"
+  ],
+  "inputs": {
+    "target": "chikusei_4d_targets_batched_20260930/targets.pt",
+    "main_samples": "chikusei_two_stage_n64_review_20260930/latent_samples.pt",
+    "main_tokens": "chikusei_two_stage_n64_review_20260930/coarse_tokens.pt",
+    "replica_10111_samples": "chikusei_paper_replica_seed10111_n64_20261001/latent_samples.pt",
+    "replica_10112_samples": "chikusei_paper_replica_seed10112_n64_20261001/latent_samples.pt",
+    "direct5_samples": "chikusei_matched_unmixdiff5_n64_review_20261001/abundance_samples.pt",
+    "codebook": "chikusei_layout_codebook_preflight_20260930/codebook.pt"
+  },
+  "input_sha256": {
+    "target": "95a9c76c3a5a4db3fcba03d82e7c41aa130903dfe3f780f1d8005961b1b68139",
+    "main_samples": "b111d8cb64f98f82de45f9cbd5a32bed184e3b4263a13fc1759185831e4a242a",
+    "main_tokens": "acdcb7ace5329af133b6bdddcebb14413489c25058bee50ad4d0f3f894ff661d",
+    "replica_10111_samples": "265523c28dcee7f3118d1deffad77f89ee0b9cf29cf86291b076b517fa3c7989",
+    "replica_10112_samples": "459bf861223e73f285dd9175090fcccd7f36ecf3abd09c7d3f8944c6ef2d842b",
+    "direct5_samples": "5311ae1d903c16466369b73ca0a0fce541698e85536b2104e8fb7847118c8e84",
+    "codebook": "717aa3b0a965f52bea99518c7b3b38de4bd9f575be0c7a34b6d349fcd240454d"
+  },
+  "paired_reconstruction": {
+    "solver_steps": 300,
+    "coefficient_bounds": [
+      -0.1,
+      1.1
+    ],
+    "decoder": "strict nonnegative sum-one five-endmember projection",
+    "metrics": [
+      "MPSNR mean-band range1",
+      "global PSNR range1",
+      "global relative-L2 rRMSE",
+      "RMS spectral angle radians rSAD",
+      "mean SAM degrees"
+    ]
+  },
+  "generation_metrics": [
+    "HSI-Frechet PCA16",
+    "KID PCA16",
+    "PRDC precision recall density coverage",
+    "spectral mean L1",
+    "physical validity"
+  ],
+  "rules": [
+    "No model, checkpoint, sampler, decoder, feature extractor, method row or threshold changes after this file and script are frozen",
+    "Test pixels opened once by formal mode only",
+    "No development or test result selects a winning training seed; three proposed seeds are all reported",
+    "No comparison of local HSI-Frechet to published UnmixDiff FID"
+  ],
+  "sealed_test_pixels_accessed": false
+}

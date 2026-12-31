@@ -1,0 +1,20 @@
+{
+  "status": "frozen_before_execution",
+  "purpose": "Measure whether each 16-32-64-128 simplex-tangent residual carries nontrivial, transferable detail before training PSPRD",
+  "target_file": "chikusei_4d_targets_batched_20260930/targets.pt",
+  "target_sha256": "95a9c76c3a5a4db3fcba03d82e7c41aa130903dfe3f780f1d8005961b1b68139",
+  "partitions": ["train_z4", "development_z4"],
+  "expected_counts": {"train_z4": 805, "development_z4": 36},
+  "levels": [16, 32, 64, 128],
+  "batch_size": 8,
+  "gates": {
+    "reconstruction_max_abs": 0.000001,
+    "residual_sum_max_abs": 0.000001,
+    "residual_rms_min": 0.0001,
+    "residual_gradient_ratio_min": 0.05,
+    "development_train_rms_ratio_min": 0.5,
+    "development_train_rms_ratio_max": 1.5
+  },
+  "sealed_test_pixels_accessed": false,
+  "claim_boundary": "Read-only representation audit; no learned model or generation claim."
+}

@@ -1,0 +1,26 @@
+{
+  "status": "frozen_before_continuation",
+  "purpose": "Test whether the missing coarse scene layout at 2k is an early-training effect, using the same model/data/optimizer/EMA to 8k",
+  "parent_checkpoint": "chikusei_train_stage2_20260930/checkpoint_step2000.pt",
+  "parent_result": "chikusei_train_stage2_20260930/complete.json",
+  "first_generation_result": "chikusei_first_generation_20260930/complete.json",
+  "target_file": "chikusei_4d_targets_batched_20260930/targets.pt",
+  "seed": 93013,
+  "start_update_exclusive": 2000,
+  "stop_update_inclusive": 8000,
+  "microbatch": 8,
+  "accumulation": 2,
+  "effective_batch": 16,
+  "learning_rate_schedule": "1e-4 at 1..3200, 1e-5 at 3201..4000, 1e-4 at 4001..12800, 1e-5 thereafter; matches preexisting Pavia C169 schedule",
+  "clip_grad_norm": 1.0,
+  "ema": 0.9995,
+  "checkpoints": [4000, 8000],
+  "gate": {
+    "finite_loss_and_gradient": true,
+    "peak_reserved_gib_max": 11.0,
+    "visited_train_patches_min": 805,
+    "all_8000_updates_complete": true
+  },
+  "next_review": "same 8 generation seeds as the fixed 2k diagnostic, full DDPM2000 and identical decoder; image comparison is developmental, not unseen confirmation",
+  "limits": "No promotion beyond 8k until the first 8k pure-noise image and distribution review; sealed test remains unopened."
+}

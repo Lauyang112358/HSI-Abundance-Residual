@@ -1,0 +1,24 @@
+{
+  "status": "frozen_before_audit",
+  "question": "Does the integrable rank-2 node-exchange representation that repaired A16-to-A32 also span the missing A32-to-A64 abundance detail?",
+  "target_file": "chikusei_4d_targets_batched_20260930/targets.pt",
+  "target_sha256": "95a9c76c3a5a4db3fcba03d82e7c41aa130903dfe3f780f1d8005961b1b68139",
+  "coarse_size": 32,
+  "fine_size": 64,
+  "ranks": [1, 2],
+  "gates_for_rank2": {
+    "development_residual_mse_over_zero_max": 0.30,
+    "development_gradient_correlation_min": 0.80,
+    "development_gradient_energy_ratio_min": 0.60,
+    "development_gradient_energy_ratio_max": 1.20,
+    "development_spectral_mean_l1_max": 0.003,
+    "development_low_frequency_leakage_max": 0.30,
+    "development_over_train_mse_ratio_min": 0.70,
+    "development_over_train_mse_ratio_max": 1.50,
+    "physical_sum_max_abs_max": 0.00001,
+    "physical_min_min": -0.000001
+  },
+  "decision": "Passing authorizes a separate A32-conditioned A64 strength-determinism audit before any A64 generator is trained. Failure stops the A64 branch.",
+  "sealed_test_pixels_accessed": false,
+  "claim_boundary": "Oracle representation upper-bound audit only. It does not establish unconditional A64 generation or paper performance."
+}

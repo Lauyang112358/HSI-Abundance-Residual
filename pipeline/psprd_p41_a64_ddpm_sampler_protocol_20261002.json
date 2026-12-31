@@ -1,0 +1,20 @@
+{
+  "status": "frozen_before_sampling",
+  "question": "Does full ancestral DDPM, with or without a train-only coefficient quantile bound, stabilize the frozen P40 A64 Haar prior?",
+  "arms": ["ddpm_unbounded", "ddpm_train_q995_bound"],
+  "n": 8,
+  "seed": 10241177,
+  "bound_quantile": 0.995,
+  "gates": {
+    "coefficient_std_ratio_min": 0.60,
+    "coefficient_std_ratio_max": 1.40,
+    "coefficient_gradient_ratio_min": 0.50,
+    "coefficient_gradient_ratio_max": 1.50,
+    "a64_gradient_ratio_min": 0.70,
+    "a64_gradient_ratio_max": 1.30,
+    "spectral_mean_l1_max": 0.02,
+    "projection_l1_max": 0.02
+  },
+  "sealed_test_pixels_accessed": false,
+  "claim_boundary": "Frozen-model development sampler diagnostic only."
+}

@@ -1,0 +1,19 @@
+{
+  "status": "frozen_before_gaussian_control_sampling",
+  "question": "Does P46's learned scene-conditioned A64 detail outperform an equal-preprojection-RMS, nonlearned Gaussian Haar-tangent detail under the same frozen global scenes and physical decoder?",
+  "source_three_chain_protocol": "psprd_p46_three_chain_dev64_protocol_20261003.json",
+  "source_three_chain_protocol_sha256": "da7ab84875f0ad22d1d37a858fe4097596141488dd5c334710c93db97cd09a09",
+  "source_three_chain_evaluation": "psprd_p46_three_chain_dev64_review_20261003/complete.json",
+  "chains": ["main", "replica_10111", "replica_10112"],
+  "n_per_chain": 64,
+  "batch_size": 16,
+  "learned_detail_seed_first_batch": 10034001,
+  "gaussian_control_seed_first_batch": 10035101,
+  "seed_rule": "Each first-batch seed plus batch index 0..3, repeated across chains to isolate trained-chain variation; no seed or image selection.",
+  "gaussian_control": "Sample iid N(0,1) 12x32x32 coefficients, transform with that chain's training-only coefficient mean and standard deviation, apply the unchanged P39 Haar synthesis, subtract bilinear parent32, upsample to128, and scale each sample to the learned detail residual's preprojection RMS. Both use fixed gain0.5 and the same final strict simplex projection and five-endmember decoder.",
+  "amplitude_policy": "Match the residual RMS before gain and simplex projection, determined only by paired generated detail; record both pre- and postprojection RMS to expose any unequal effective amplitude.",
+  "reference": "All 805 old-split train patches fit PCA16; all 36 old-split development patches score. No test pixels.",
+  "reported_metrics": ["KID", "HSI_Frechet", "PRDC_precision", "PRDC_recall", "PRDC_density", "PRDC_coverage", "spectral_mean_L1", "edge_strength", "A16_layout_MSE", "A16_gradient_correlation", "pair_diversity", "nearest_training_D4_MSE", "physical_sum", "physical_min", "projection_L1", "preprojection_detail_RMS", "postprojection_effect_RMS"],
+  "decision_rule": "Descriptive mechanism ablation only. Report all three chains and all outcomes, including failures. This control cannot override the prior failed all-seed P46 recall gate, select a checkpoint or gain, or promote P46 to paper main model.",
+  "test_pixels_accessed": false
+}

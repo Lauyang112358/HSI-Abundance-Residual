@@ -1,0 +1,27 @@
+{
+  "status": "frozen_before_diagnostic",
+  "purpose": "Separate coarse-layout source failure from high-resolution refiner inability to use a correct low-resolution layout",
+  "checkpoint": "chikusei_train_20k_20260930/checkpoint_step12800.pt",
+  "checkpoint_sha256": "ddb7ed4bc904b830866cc305ff12b5117023e6e6569abf74ebdbcf44a0f84d58",
+  "target_file": "chikusei_4d_targets_batched_20260930/targets.pt",
+  "generated_coarse_file": "chikusei_global_token_prior_review_20260930/generated_tokens.pt",
+  "development_indices": [0, 1, 2, 3, 4, 5, 6, 7],
+  "generated_indices": [0, 1, 2, 3, 4, 5, 6, 7],
+  "handoff_timestep": 999,
+  "shared_forward_noise_seed": 9307001,
+  "shared_reverse_noise_seed": 9307002,
+  "arms": [
+    "full_real_latent_positive_control",
+    "real_16x16_layout_upsampled",
+    "generated_16x16_layout_upsampled"
+  ],
+  "fixed": "same 12.8k EMA, original DDPM t999..0, same Gaussian forward and reverse random draws, same 5E projection/decoder, no additional conditioning weights or training",
+  "decision_rules": {
+    "refiner_capable_with_real_coarse": "At least 6/8 true-coarse-start outputs show coherent parcels/roads and no severe color artifact",
+    "generated_prior_limiting": "Real coarse passes but generated coarse <=2/8 coherent with matched refiner and noise",
+    "coarse_handoff_limiting": "Full real positive control passes but real coarse <=2/8 coherent",
+    "inconclusive": "Other combinations, or serious physical/numerical failures"
+  },
+  "limits": "True-real arms are oracle diagnostics, not unconditional samples. Generated-coarse arm is a partial unconditional chain initialized at t999, not the original full 2000-step model or a paper result. Eight overlapping development references do not represent eight independent scenes.",
+  "sealed_test_pixels_accessed": false
+}

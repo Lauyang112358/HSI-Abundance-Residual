@@ -1,0 +1,19 @@
+{
+  "status": "frozen_before_audit",
+  "question": "Can A64 be represented exactly as A32 plus three 4D tangent-space Haar detail fields, avoiding incoherent pixel topology sampling?",
+  "target_file": "chikusei_4d_targets_batched_20260930/targets.pt",
+  "target_sha256": "95a9c76c3a5a4db3fcba03d82e7c41aa130903dfe3f780f1d8005961b1b68139",
+  "gates": {
+    "coarse_max_abs": 0.000001,
+    "tangent_reconstruction_max_abs": 0.000001,
+    "full_reconstruction_max_abs": 0.000002,
+    "detail_channel_sum_max_abs": 0.000001,
+    "physical_sum_max_abs": 0.00001,
+    "physical_min_min": -0.000001,
+    "development_train_detail_rms_ratio_min": 0.70,
+    "development_train_detail_rms_ratio_max": 1.50
+  },
+  "decision": "Passing authorizes a compact A32-conditioned diffusion prior over 12 Haar-tangent channels. Failure closes this A64 representation.",
+  "sealed_test_pixels_accessed": false,
+  "claim_boundary": "Exact representation audit only; no generated samples or paper claim."
+}

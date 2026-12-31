@@ -1,0 +1,18 @@
+{
+  "status": "frozen_before_training",
+  "purpose": "Test whether explicitly modeling the whole 16x16 material-layout sequence solves the failure of pixelwise coarse diffusion to establish coherent Chikusei field geometry",
+  "representation": "chikusei_layout_codebook_preflight_20260930/codebook.pt",
+  "representation_sha256": "717aa3b0a965f52bea99518c7b3b38de4bd9f575be0c7a34b6d349fcd240454d",
+  "architecture": "64-token train-only KMeans codebook; causal Transformer over all 256 positions, model dimension128, four layers, four heads, FFN512, dropout0.1, learned absolute position embeddings",
+  "data": "805 Chikusei train patch token grids only, deterministic D4; 36 development token grids for loss diagnostics; test sealed",
+  "train_seed": 9305002,
+  "batch_size": 16,
+  "steps": 3000,
+  "diagnostic_checkpoint": 1000,
+  "optimizer": "AdamW lr0.0003 weight_decay0.01, gradient_clip1, no development-based checkpoint selection",
+  "sampling": "fixed step3000 checkpoint; 16 pure-autoregressive sequences at temperature1, no real-scene condition, no top-k truncation",
+  "development_gate": "step3000 development token cross-entropy below train-token marginal baseline; generated tokens finite, at least16 active codes, no exact or <=5%-different training-grid copies; at least12/16 coarse images show plausible contiguous fields or roads with non-collapsed scene variety on visual review",
+  "stop_rule": "If any numerical/visual gate fails, do not connect to 128x128 refiner, retune temperature, or select step1000 by looking at outputs. Report failure and retain 12.8k direct generator baseline.",
+  "difference_from_prior": "Unlike C211/C351 continuous coarse diffusion or C232/C234 continuous autoregressive layout, this models quantized material-layout tokens with full-sequence causal attention. It first checks unconditional coarse images in isolation.",
+  "sealed_test_pixels_accessed": false
+}

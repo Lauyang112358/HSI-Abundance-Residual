@@ -1,0 +1,16 @@
+{
+  "status": "frozen_before_training",
+  "question": "Can an unconditional spatially coupled continuous 32x32 prior generate the global layout information missing from the current 16x16 token parent?",
+  "causal_basis": "The fixed 16-to-32 predictor improves real-parent reconstruction but does not visibly improve generated-parent images, local child-token correction and high-resolution residual branches also failed. The intervention therefore moves generation of scene structure upstream rather than adding another refiner.",
+  "target": "chikusei_4d_targets_batched_20260930/targets.pt",
+  "training_data": "805 train-only 128x128 four-coordinate patches pooled by 4 to 32x32, deterministic D4; 36 development patches are evaluation only; sealed test is never read",
+  "model": "Four-channel continuous DDPM prior at 32x32, approximately 1.46M parameter convolutional U-Net with attention at 16x16, L1 epsilon prediction and 1000 diffusion steps",
+  "training_seed": 10013201,
+  "effective_batch": 16,
+  "optimizer": "Adam lr1e-4, gradient clip1, EMA0.999",
+  "staged_budget": "2000-update mechanism screen only; checkpoints at1000 and2000; no automatic extension",
+  "review": "After step2000, sample16 fresh pure-noise layouts with full1000-step DDPM and compare against the frozen 16x16 token prior after both are represented at32x32. Check connected-boundary statistics, KID/Frechet/PRDC, spectrum, diversity and nearest-training-copy, and inspect all16 images before any 128x128 refinement.",
+  "pass_rule": "Direct32 must be finite and physical, avoid near copies and mode collapse, improve connected-boundary agreement and show clearer coherent parcels or roads in at least12 of16 samples without materially worsening distribution diagnostics. Otherwise stop without high-resolution integration.",
+  "limits": "Development mechanism screen, one training seed and16 generated samples; not a paper result and not an UnmixDiff-comparable metric protocol",
+  "sealed_test_pixels_accessed": false
+}

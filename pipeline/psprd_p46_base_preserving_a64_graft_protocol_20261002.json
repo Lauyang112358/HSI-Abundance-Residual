@@ -1,0 +1,33 @@
+{
+  "status": "frozen_before_evaluation",
+  "question": "Can the verified A64 Haar-tangent physical detail branch improve local detail while preserving the coherent global geometry of the frozen full-DDPM base generator?",
+  "base_latents": "chikusei_strict_n64_confirm_20260930/latent_samples.pt",
+  "base_latents_sha256": "3e0c7f27f6042261dc7746dd4dfecd861d6bcd42d92f8a25c9b572b2947d3b3c",
+  "a64_checkpoint": "psprd_p40_a64_haar_diffusion_train_20261002/a64_haar_diffusion.pt",
+  "a64_checkpoint_sha256": "60f8d7a39cfb64ffb994dc6e18dd2b2e54b1d3d3dab0e2efd8f3926fa025f346",
+  "target_file": "chikusei_4d_targets_batched_20260930/targets.pt",
+  "target_sha256": "95a9c76c3a5a4db3fcba03d82e7c41aa130903dfe3f780f1d8005961b1b68139",
+  "coordinate_manifest": "chikusei_128_coordinates_20260930.json",
+  "coordinate_manifest_sha256": "1a43e2b220f3e3f9ec1f2736ea41d976c1e3af15e82b18827e66930afd4a9602",
+  "n": 32,
+  "a64_seed": 1046001,
+  "detail_gain": 0.5,
+  "detail_gain_rationale": "The t125 handoff retained about 0.55 of A64 detail in P45; 0.5 tests the same amplitude without replacing the coherent base layout.",
+  "sampler": "full 1000-step unbounded DDPM fixed by P41",
+  "gates": {
+    "a16_abundance_mse_max": 0.00002,
+    "a16_rgb_gradient_correlation_min": 0.98,
+    "kid_allowed_increase": 0.02,
+    "frechet_relative_increase_max": 0.05,
+    "prdc_allowed_drop": 0.03,
+    "spectral_l1_allowed_increase": 0.003,
+    "edge_distance_to_development_allowed_increase": 0.001,
+    "copy_proxy_min_mse": 0.0261,
+    "physical_sum_max_abs": 0.000001,
+    "physical_min": -0.000001
+  },
+  "visual_gate": "Review all 32 paired outputs. At least 24/32 grafted images must preserve the base image's coherent fields and roads, at least 16/32 must add useful local detail, and none may add severe grain or fragmentation.",
+  "decision_rule": "Promote only if every numerical gate and the visual gate pass. Otherwise retain the frozen base and stop this graft setting.",
+  "sealed_test_pixels_accessed": false,
+  "claim_boundary": "Development-only readout using cached frozen-base samples. This isolates a detail graft and is not a sealed-test or cross-paper result."
+}

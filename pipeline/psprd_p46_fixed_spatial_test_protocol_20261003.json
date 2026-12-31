@@ -1,0 +1,50 @@
+{
+  "status": "frozen_before_fixed_spatial_test_reevaluation",
+  "question": "Does the already-frozen P46 A64 detail graft preserve or improve its paired frozen global generator on the fixed Chikusei spatial-test reference?",
+  "test_history": "These pixels were opened once on 2026-10-02 for the original paper evaluation. This is a disclosed second access, not a first unseen or sealed test of P46.",
+  "sample_rule": "Reuse exactly the 64 P119 unconditional paired base and P46 latent samples. No sampling, selection, retraining, gain adjustment, or checkpoint change.",
+  "reference_rule": "Reuse the original nine spatially separated 256x256 parent blocks as 36 nonoverlapping 128x128 patches. Use the identical 300-step train-only five-endmember encoding and the same PCA16 evaluator fitted on the 805 training patches.",
+  "inputs": {
+    "p46_freeze": "paper_p46_independent_candidate_freeze_20261003.json",
+    "paired_samples": "psprd_p119_p46_independent_n64_20261003/samples_and_latents.pt",
+    "visual_review": "psprd_p119_p46_independent_n64_20261003/visual_review.json",
+    "target": "chikusei_4d_targets_batched_20260930/targets.pt",
+    "coordinate_manifest": "chikusei_128_coordinates_20260930.json",
+    "original_formal_protocol": "chikusei_formal_test_protocol_20261002.json",
+    "original_formal_result": "chikusei_formal_test_20261002/complete.json",
+    "original_test_access": "chikusei_formal_test_20261002/sealed_test_access.json",
+    "original_evaluator": "chikusei_formal_test_review.py",
+    "source_scene": "assets/projects\\2026-09-28\\lidar-scrg-u-net-30-6m\\work\\data\\scene.npy"
+  },
+  "input_sha256": {
+    "p46_freeze": "50fa4e1aa7fc7cd3a44562f56c224f9615e1d597fa245b3629aa3b20e2e6700d",
+    "paired_samples": "9cd7a1d306f5920e47fdb30afaabbeee059224ae671828fb95163e084ce93489",
+    "visual_review": "37e5a15e666cbb5e5d545a2d6dd2f790f26957b550d8faf147b9afbfb338e0fe",
+    "target": "95a9c76c3a5a4db3fcba03d82e7c41aa130903dfe3f780f1d8005961b1b68139",
+    "coordinate_manifest": "1a43e2b220f3e3f9ec1f2736ea41d976c1e3af15e82b18827e66930afd4a9602",
+    "original_formal_protocol": "65d79f7360ab938cf518f3a6a236c1746dc5c5939426f834abf8bc2000e8ca67",
+    "original_formal_result": "d81dddad66bf7eab38ffb5dd928f575dcf98a19c072d36a62730b7a2f8508d10",
+    "original_test_access": "dbaaa0cce400481657341e4a7c792c2ff3c3e78a3918999c6cca02846948f1bb",
+    "original_evaluator": "90404291837919af9611d21eb48cf5674d46be782724cdfe9dbb042afdc32b1f",
+    "source_scene": "8974e1cecf51ed8881d81511c34e9b740a1950b531e66ed371b9e0d59b818caf"
+  },
+  "n_generated": 64,
+  "n_reference_patches": 36,
+  "n_independent_reference_blocks": 9,
+  "paired_reconstruction_recheck_tolerance_abs": 0.0001,
+  "gates": {
+    "kid_allowed_increase": 0.02,
+    "frechet_relative_increase_max": 0.05,
+    "prdc_allowed_drop": 0.03,
+    "spectral_l1_allowed_increase": 0.003,
+    "physical_negative_fraction_max": 0.0,
+    "physical_above_one_fraction_max": 0.0,
+    "physical_mean_sum1_abs_error_max": 0.000001
+  },
+  "decision_rule": "Pass only if all fixed paired numerical gates pass. The previous P119 visual review is inherited unchanged because generated samples are byte-identical. Passing supports a disclosed fixed-test extension but does not establish first-unseen-test validity, new SOTA, or automatic replacement of the original paper main model. Failure retains P46 as a development candidate.",
+  "prohibited": [
+    "Do not tune on these already-opened test pixels",
+    "Do not relabel this second access as a first sealed test",
+    "Do not compare local HSI-Frechet numerically with published unmatched FID"
+  ]
+}

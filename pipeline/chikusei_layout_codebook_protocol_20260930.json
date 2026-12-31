@@ -1,0 +1,20 @@
+{
+  "status": "frozen_before_preflight",
+  "purpose": "Test whether a train-only discrete 16x16 scene-layout codebook preserves Chikusei field geometry before training any global token prior",
+  "target_file": "chikusei_4d_targets_batched_20260930/targets.pt",
+  "target_sha256": "95a9c76c3a5a4db3fcba03d82e7c41aa130903dfe3f780f1d8005961b1b68139",
+  "spatial_grid": 16,
+  "codebook_size": 64,
+  "fit": "MiniBatchKMeans fitted only to 805 training-patch pooled 4D positions; seed 9305001, batch_size4096, n_init3, max_iter100",
+  "development_count": 36,
+  "quantization_gate": {
+    "latent_rmse_over_unquantized_dev_std_max": 0.25,
+    "decoded_rgb_rmse_quantized_vs_continuous_max": 0.06,
+    "active_codes_min": 16,
+    "all_finite": true
+  },
+  "visual_gate": "All eight pictured quantized coarse layouts must retain the major contiguous red-field/road arrangement at about the same quality as the unquantized 16x16 coarse images. Fine texture is not expected at this stage.",
+  "next_if_pass": "Freeze a global causal token-prior protocol, train only the coarse generator and review new-seed unconditional 16x16 samples before connecting any high-resolution model.",
+  "next_if_fail": "Do not train a token prior on this representation. Record whether failure is pooling resolution or quantization and choose one of these to address first.",
+  "sealed_test_pixels_accessed": false
+}

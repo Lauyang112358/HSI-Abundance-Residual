@@ -1,0 +1,41 @@
+{
+  "status": "frozen_before_sampling",
+  "question": "Does strict five-endmember simplex decoding preserve the two-stage generator's structure, spectra and coverage on 64 new sampling seeds?",
+  "parent": "chikusei_two_stage_n64_protocol_20260930.json",
+  "coarse_checkpoint_sha256": "f5e3ddf430d9917d760c9965016ecda864c51ed1b2eb4895f862ea6d2bcc8cb9",
+  "codebook_sha256": "717aa3b0a965f52bea99518c7b3b38de4bd9f575be0c7a34b6d349fcd240454d",
+  "refiner_checkpoint_sha256": "ddb7ed4bc904b830866cc305ff12b5117023e6e6569abf74ebdbcf44a0f84d58",
+  "n": 64,
+  "batch_size": 16,
+  "fresh_token_seed_first_batch": 9309001,
+  "fresh_highres_noise_seed_first_batch": 9309101,
+  "fresh_reverse_noise_seed_first_batch": 9309201,
+  "seed_rule": "base seed plus batch index 0..3; none of these seeds were used in earlier Chikusei reviews",
+  "fixed_sampler": "same BOS-only 16x16 token autoregression, temperature 1, bilinear upsample, t999 forward noise, frozen high-resolution t999..0 reverse; no real image condition or retraining",
+  "paired_decoders": {
+    "bounded": "project five coefficients to sum 1 and [-0.1,1.1], decode with fixed five endmembers, clamp normalized cube to [0,1]",
+    "strict": "project the same latent to nonnegative sum-to-one five coefficients, decode with same endmembers, clamp normalized cube to [0,1]"
+  },
+  "reference": "36 development patches from nine spatially independent parent blocks; training-only normalization, endmembers and evaluator fit",
+  "image_feature_evaluator": "train-only PCA16 fitted to each of 805 real training patches: pooled16 normalized RGB (bands 85,50,18), 128-band mean spectrum and mean RGB gradient; paired strict/bounded KID, Frechet and PRDC on same 36 development patches",
+  "copy_proxy": "nearest full-resolution four-channel latent MSE to all 805 training patches x D4; required minimum >=0.0261, half the previously measured development fifth percentile",
+  "numerical_screen": {
+    "all_finite": true,
+    "strict_coefficient_below_minus_1e6_fraction_max": 0,
+    "strict_coefficient_above_one_plus_1e6_fraction_max": 0,
+    "strict_mean_sum1_abs_error_max": 1e-06,
+    "preclamp_spectrum_outside_minus_1e6_to_one_plus_1e6_fraction_max": 0,
+    "strict_spectral_mean_L1_allowed_increase_over_bounded": 0.005,
+    "strict_RGB_mean_abs_difference_max": 0.03,
+    "strict_edge_magnitude_correlation_min": 0.95,
+    "strict_PRDC_precision_allowed_drop": 0.1,
+    "strict_PRDC_coverage_allowed_drop": 0.1,
+    "strict_KID_allowed_relative_increase": 0.15,
+    "strict_Frechet_allowed_relative_increase": 0.15,
+    "copy_proxy_min_MSE": 0.0261
+  },
+  "visual_screen": "Review every strict/bounded pair in eight 8-column panels: at least 48/64 strict images have coherent land-cover structure; no severe color shift, lost boundaries or near-identical repeated templates",
+  "decision": "Only if all precommitted numerical and visual screens pass, freeze strict-simplex two-stage as a development candidate. This is a new seed confirmation, not an independent training run or unseen spatial test.",
+  "interpretation_limit": "36 development patches represent nine independent parent blocks. Internal image-feature metrics cannot be compared to UnmixDiff's published FID. No sealed test data are accessed.",
+  "sealed_test_pixels_accessed": false
+}

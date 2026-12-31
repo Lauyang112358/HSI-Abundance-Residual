@@ -1,0 +1,14 @@
+{
+  "status": "frozen_before_condition_usage_diagnostic",
+  "question": "At fixed noisy true development detail and fixed time step, does the trained A64 denoiser use the correct 32x32 parent abundance more effectively than a deterministic mismatched parent?",
+  "model_chains": ["main", "replica_10111", "replica_10112"],
+  "source_three_chain_protocol": "psprd_p46_three_chain_dev64_protocol_20261003.json",
+  "source_three_chain_protocol_sha256": "da7ab84875f0ad22d1d37a858fe4097596141488dd5c334710c93db97cd09a09",
+  "development_samples": 36,
+  "timesteps": [10, 100, 500, 900],
+  "noise_seed": 10035301,
+  "condition_swap": "Circular roll of the 36 development parents by exactly 18 positions; same x_t, true epsilon, model weights, and time step.",
+  "readout": "Per-chain and per-timestep epsilon L1 for correct and swapped condition, relative change, prediction RMS change. A negative or negligible loss increase is evidence that this diagnostic did not establish useful condition dependence.",
+  "claim_boundary": "Old development-only post hoc mechanism diagnostic, no model selection, no gate change, no test access, no assertion that sampling-level causality is proven.",
+  "test_pixels_accessed": false
+}

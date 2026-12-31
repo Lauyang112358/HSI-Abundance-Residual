@@ -1,0 +1,34 @@
+{
+  "status": "frozen_before_review",
+  "question": "Does the train-only composition-conditioned endmember decoder improve the already confirmed P46 n64 spectral/color distribution without changing abundance morphology or degrading free-generation coverage?",
+  "script": "psprd_p122_p46_spectral_decoder_review.py",
+  "script_sha256": "e697fb857e5fa52635c0d2d5cc783d585ace5639295825ff5d60e9f6b3920a91",
+  "target_file": "chikusei_4d_targets_batched_20260930/targets.pt",
+  "target_sha256": "95a9c76c3a5a4db3fcba03d82e7c41aa130903dfe3f780f1d8005961b1b68139",
+  "coordinate_manifest": "chikusei_128_coordinates_20260930.json",
+  "coordinate_manifest_sha256": "1a43e2b220f3e3f9ec1f2736ea41d976c1e3af15e82b18827e66930afd4a9602",
+  "sample_artifact": "psprd_p119_p46_independent_n64_20261003/samples_and_latents.pt",
+  "sample_artifact_sha256": "9cd7a1d306f5920e47fdb30afaabbeee059224ae671828fb95163e084ce93489",
+  "decoder": "psprd_p121_composition_conditioned_endmember_20261003/composition_conditioned_decoder.npz",
+  "decoder_sha256": "d0bb5663728caf60c0fd2a713fb43ca8a7c32675a42fa7fe6471940dd4b9f6f6",
+  "n": 64,
+  "paired_factor": "The exact cached P46 abundance tensor is decoded either by fixed linear 5E or by fixed linear 5E plus the frozen pairwise abundance interaction residual. No abundance, generator, seed, checkpoint or sample changes.",
+  "gates": {
+    "kid_allowed_increase": 0.02,
+    "frechet_relative_increase_max": 0.05,
+    "prdc_allowed_drop": 0.03,
+    "spectral_mean_l1_ratio_max": 0.99,
+    "spectral_std_l1_ratio_max": 1.02,
+    "diversity_retention_min": 0.98,
+    "raw_outside_fraction_max": 0.002
+  },
+  "visual_gate": {
+    "review_all": 64,
+    "severe_new_color_artifact_max": 0,
+    "severe_texture_or_boundary_degradation_max": 0,
+    "color_plausibility_not_worse_min": 56
+  },
+  "decision_rule": "All numerical and visual gates must pass. Failure retains the fixed linear 5E decoder and leaves the confirmed P46 generator unchanged.",
+  "sealed_test_pixels_accessed": false,
+  "claim_boundary": "Cached independent development abundances; development cubes are evaluation references only. No model selection, retraining, gain tuning or sealed-test access occurs in this stage."
+}

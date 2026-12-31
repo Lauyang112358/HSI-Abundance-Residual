@@ -1,0 +1,26 @@
+{
+  "status": "frozen_before_continuation",
+  "purpose": "Test whether longer same-run training turns 8k broad color regions into coherent parcel and road boundaries without worsening diversity",
+  "parent_checkpoint": "chikusei_train_8k_20260930/checkpoint_step8000.pt",
+  "parent_result": "chikusei_train_8k_20260930/complete.json",
+  "parent_visual_review": "chikusei_8k_generation_20260930/visual_review.json",
+  "target_file": "chikusei_4d_targets_batched_20260930/targets.pt",
+  "seed": 93013,
+  "start_update_exclusive": 8000,
+  "stop_update_inclusive": 20000,
+  "microbatch": 8,
+  "accumulation": 2,
+  "effective_batch": 16,
+  "learning_rate_schedule": "unchanged C169 schedule: 1e-4 at 1..3200 and 4001..12800; 1e-5 at 3201..4000 and 12801 onward",
+  "clip_grad_norm": 1.0,
+  "ema": 0.9995,
+  "checkpoints": [12800, 20000],
+  "gate": {
+    "finite_loss_and_gradient": true,
+    "peak_reserved_gib_max": 11.0,
+    "visited_train_patches_min": 805,
+    "all_20000_updates_complete": true
+  },
+  "generation_review": "At 20k use exactly the same eight frozen Gaussian seeds and full DDPM2000 as at 2k and 8k; inspect all images, coarse structure, edges, physical validity, and diversity. This is developmental trajectory only, not paper ranking.",
+  "limits": "Do not continue beyond 20k, change architecture, or inspect sealed test before the image review."
+}

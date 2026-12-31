@@ -1,0 +1,24 @@
+{
+  "status": "frozen_before_continuation",
+  "purpose": "Continue the same real-data Chikusei 4D diffusion run from 200 to 2000 updates before first pure-noise sampling",
+  "parent_checkpoint": "chikusei_train_stability_20260930/checkpoint_step200.pt",
+  "parent_result": "chikusei_train_stability_20260930/complete.json",
+  "same_data_model_optimizer_noise_ema": true,
+  "seed": 93013,
+  "start_update_exclusive": 200,
+  "stop_update_inclusive": 2000,
+  "microbatch": 8,
+  "accumulation": 2,
+  "effective_batch": 16,
+  "learning_rate": 0.0001,
+  "clip_grad_norm": 1.0,
+  "ema": 0.9995,
+  "checkpoints": [1000, 2000],
+  "gate": {
+    "finite_loss_and_gradient": true,
+    "peak_reserved_gib_max": 11.0,
+    "visited_train_patches_min": 805,
+    "all_2000_updates_complete": true
+  },
+  "limits": "2000 steps are a diagnostic checkpoint. No 60k promotion without new pure-noise image review; no sealed test pixels."
+}

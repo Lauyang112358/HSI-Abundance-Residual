@@ -1,0 +1,303 @@
+{
+  "status": "frozen_before_formal_pair_training",
+  "question": "Effect of physically consistent D4 Haar augmentation in P46 detail-only training",
+  "arms": {
+    "legacy": "Original normalized12channel spatialD4 without orientation/sign changes",
+    "corrected": "TrainingA64 -> D4 -> recompute parent32 and H/V/Q -> fixed tangent basis -> same frozen mean/std"
+  },
+  "training": {
+    "status": "frozen_before_training",
+    "question": "Can a compact A32-conditioned diffusion prior generate coherent 12-channel Haar-tangent detail and synthesize a physical A64 level?",
+    "target_file": "chikusei_4d_targets_batched_20260930/targets.pt",
+    "target_sha256": "95a9c76c3a5a4db3fcba03d82e7c41aa130903dfe3f780f1d8005961b1b68139",
+    "p39_result": "psprd_p39_a64_haar_tangent_audit_20261002/complete.json",
+    "updates": 3000,
+    "batch": 8,
+    "seed": 10240001,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.0001,
+    "ema": 0.999,
+    "timesteps": 1000,
+    "beta_start": 0.0001,
+    "beta_end": 0.02,
+    "base_channels": 64,
+    "low_t_x0_gradient_weight": 0.05,
+    "low_t_max": 500,
+    "sample_n": 8,
+    "sample_seed": 10240177,
+    "ddim_steps": 100,
+    "gates": {
+      "development_over_train_denoise_max": 1.5,
+      "coefficient_std_ratio_min": 0.6,
+      "coefficient_std_ratio_max": 1.4,
+      "coefficient_gradient_ratio_min": 0.5,
+      "coefficient_gradient_ratio_max": 1.5,
+      "a64_gradient_ratio_min": 0.7,
+      "a64_gradient_ratio_max": 1.3,
+      "spectral_mean_l1_max": 0.02,
+      "projection_l1_max": 0.02,
+      "nearest_train_mse_over_real_development_min": 0.7,
+      "physical_sum_max_abs_max": 1e-05,
+      "physical_min_min": -1e-06
+    },
+    "decision": "Numerical gates plus visual coherence authorize generated-A32 to A64 n16 integration; failure stops this A64 prior.",
+    "sealed_test_pixels_accessed": false,
+    "claim_boundary": "Real-parent n8 development screen; not yet a complete unconditional pyramid or paper result."
+  },
+  "train_patches": 805,
+  "seed": 10240001,
+  "updates_each": 3000,
+  "initialization": "Same freshly initialized Net64; no old trained detail weights",
+  "fixed_statistics": "Original train-only channel mean/std shared by both arms, independently verified on same805 bank",
+  "randomness": "Identical per-epoch order, per-step IDs/D4 codes, per-step CUDA t/noise generator; full aggregate stream hashes compared",
+  "gradient_clip": 1.0,
+  "FP32": true,
+  "EMA": 0.999,
+  "no_global_training": true,
+  "sampler": {
+    "n": 64,
+    "batch": 16,
+    "steps": 1000,
+    "method": "Unbounded originalP41 fullDDPM",
+    "seeds": [
+      10032201,
+      10032202,
+      10032203,
+      10032204
+    ],
+    "same_initial_and_reverse_noise": true,
+    "gain": 0.5
+  },
+  "canonical_base": {
+    "path": "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\p46_haar_d4_preflight_20261008\\canonical_base64.pt",
+    "sha256": "6d4dc7178049562898a0f43b4dd2f55aae9dc90633a1b379c3c6e2606c316463",
+    "source_archive": "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\psprd_p119_p46_independent_n64_20261003\\samples_and_latents.pt",
+    "source_sha256": "9cd7a1d306f5920e47fdb30afaabbeee059224ae671828fb95163e084ce93489",
+    "precision": "Historical base latentFP16 decoded once to sharedFP32 abundances; do not claim bit-identical original pre-archive global output"
+  },
+  "evaluator": "Exact shared train805 PCA16/dev36/9parents, HSI-FD/KID-form/HSI-PRDC/128meanL1/fixed85,50,18 InceptionFID/PRDC/SID/all805 D4 copy proxy",
+  "historical_P46": "Preserve old candidate/checkpoint and all prior scores; its archived output is context, not a fresh controlled training arm",
+  "analysis": "Descriptive controlled same-training-seed comparison. All64 paired visuals. No numerical gate or automatic promotion; no gain, checkpoint or threshold search. Single training seed does not establish seed stability.",
+  "paper_update": "Only if adopting revised detail model, recompute all associated reported scores and then revise paper text; never substitute new checkpoint under old scores",
+  "preflight": {
+    "status": "algebra_and_discarded_pair_training_passed",
+    "algebra": [
+      {
+        "dataset": "synthetic_nontrivial_scales",
+        "rows": [
+          {
+            "code": 0,
+            "raw_coeff_max_abs": 0.0,
+            "normalized_route_max_abs": 4.76837158203125e-07,
+            "parent_max_abs": 0.0,
+            "reconstruction_max_abs": 1.7881393432617188e-07,
+            "legacy_normalized_MAE": 0.0
+          },
+          {
+            "code": 1,
+            "raw_coeff_max_abs": 4.470348358154297e-08,
+            "normalized_route_max_abs": 1.9073486328125e-06,
+            "parent_max_abs": 5.960464477539063e-08,
+            "reconstruction_max_abs": 1.7881393432617188e-07,
+            "legacy_normalized_MAE": 1.3917759656906128
+          },
+          {
+            "code": 2,
+            "raw_coeff_max_abs": 4.470348358154297e-08,
+            "normalized_route_max_abs": 1.9073486328125e-06,
+            "parent_max_abs": 5.960464477539063e-08,
+            "reconstruction_max_abs": 1.2456439435482025e-07,
+            "legacy_normalized_MAE": 1.5460090637207031
+          },
+          {
+            "code": 3,
+            "raw_coeff_max_abs": 4.470348358154297e-08,
+            "normalized_route_max_abs": 1.430511474609375e-06,
+            "parent_max_abs": 5.960464477539063e-08,
+            "reconstruction_max_abs": 1.7881393432617188e-07,
+            "legacy_normalized_MAE": 1.385960578918457
+          },
+          {
+            "code": 4,
+            "raw_coeff_max_abs": 4.470348358154297e-08,
+            "normalized_route_max_abs": 9.5367431640625e-07,
+            "parent_max_abs": 5.960464477539063e-08,
+            "reconstruction_max_abs": 1.7881393432617188e-07,
+            "legacy_normalized_MAE": 0.7563104033470154
+          },
+          {
+            "code": 5,
+            "raw_coeff_max_abs": 2.9802322387695312e-08,
+            "normalized_route_max_abs": 1.9073486328125e-06,
+            "parent_max_abs": 5.960464477539063e-08,
+            "reconstruction_max_abs": 1.1920928955078125e-07,
+            "legacy_normalized_MAE": 1.0988831520080566
+          },
+          {
+            "code": 6,
+            "raw_coeff_max_abs": 4.470348358154297e-08,
+            "normalized_route_max_abs": 1.9073486328125e-06,
+            "parent_max_abs": 5.960464477539063e-08,
+            "reconstruction_max_abs": 1.7881393432617188e-07,
+            "legacy_normalized_MAE": 1.38363516330719
+          },
+          {
+            "code": 7,
+            "raw_coeff_max_abs": 2.9802322387695312e-08,
+            "normalized_route_max_abs": 1.430511474609375e-06,
+            "parent_max_abs": 5.960464477539063e-08,
+            "reconstruction_max_abs": 1.7881393432617188e-07,
+            "legacy_normalized_MAE": 1.0849167108535767
+          }
+        ]
+      },
+      {
+        "dataset": "fixed_first16_training_only",
+        "rows": [
+          {
+            "code": 0,
+            "raw_coeff_max_abs": 0.0,
+            "normalized_route_max_abs": 1.1920928955078125e-07,
+            "parent_max_abs": 0.0,
+            "reconstruction_max_abs": 1.7881393432617188e-07,
+            "legacy_normalized_MAE": 0.0
+          },
+          {
+            "code": 1,
+            "raw_coeff_max_abs": 4.470348358154297e-08,
+            "normalized_route_max_abs": 1.430511474609375e-06,
+            "parent_max_abs": 1.1920928955078125e-07,
+            "reconstruction_max_abs": 1.7881393432617188e-07,
+            "legacy_normalized_MAE": 0.7983077168464661
+          },
+          {
+            "code": 2,
+            "raw_coeff_max_abs": 5.960464477539063e-08,
+            "normalized_route_max_abs": 1.430511474609375e-06,
+            "parent_max_abs": 1.1920928955078125e-07,
+            "reconstruction_max_abs": 1.7881393432617188e-07,
+            "legacy_normalized_MAE": 0.658176600933075
+          },
+          {
+            "code": 3,
+            "raw_coeff_max_abs": 5.960464477539063e-08,
+            "normalized_route_max_abs": 1.430511474609375e-06,
+            "parent_max_abs": 1.1920928955078125e-07,
+            "reconstruction_max_abs": 1.7881393432617188e-07,
+            "legacy_normalized_MAE": 0.7982558608055115
+          },
+          {
+            "code": 4,
+            "raw_coeff_max_abs": 2.9802322387695312e-08,
+            "normalized_route_max_abs": 9.5367431640625e-07,
+            "parent_max_abs": 1.1920928955078125e-07,
+            "reconstruction_max_abs": 1.7881393432617188e-07,
+            "legacy_normalized_MAE": 0.6118637323379517
+          },
+          {
+            "code": 5,
+            "raw_coeff_max_abs": 4.470348358154297e-08,
+            "normalized_route_max_abs": 9.5367431640625e-07,
+            "parent_max_abs": 1.1920928955078125e-07,
+            "reconstruction_max_abs": 1.7881393432617188e-07,
+            "legacy_normalized_MAE": 0.4973892271518707
+          },
+          {
+            "code": 6,
+            "raw_coeff_max_abs": 5.960464477539063e-08,
+            "normalized_route_max_abs": 1.430511474609375e-06,
+            "parent_max_abs": 1.1920928955078125e-07,
+            "reconstruction_max_abs": 1.7881393432617188e-07,
+            "legacy_normalized_MAE": 0.6417500972747803
+          },
+          {
+            "code": 7,
+            "raw_coeff_max_abs": 3.3527612686157227e-08,
+            "normalized_route_max_abs": 9.5367431640625e-07,
+            "parent_max_abs": 1.1920928955078125e-07,
+            "reconstruction_max_abs": 1.7881393432617188e-07,
+            "legacy_normalized_MAE": 0.5037370324134827
+          }
+        ]
+      }
+    ],
+    "train_only_bank_sha256": "08bf0a02eb0bd22f95f6c1877e4b77a6c6fb919b82acd67649c6ca13b2dd5d1d",
+    "canonical_base64_sha256": "6d4dc7178049562898a0f43b4dd2f55aae9dc90633a1b379c3c6e2606c316463",
+    "initial_model_hashes": {
+      "legacy": "a3547fc43bac15cae90c521c4a83eacadfe3d08599961fa34272aec7c2fd72db",
+      "corrected": "a3547fc43bac15cae90c521c4a83eacadfe3d08599961fa34272aec7c2fd72db"
+    },
+    "stable_seconds_per_step": {
+      "legacy": 0.023670434951782227,
+      "corrected": 0.024186253547668457
+    },
+    "estimated_two_arm_training_seconds": 143.57006549835205,
+    "bank_shapes": {
+      "parent": [
+        805,
+        5,
+        32,
+        32
+      ],
+      "coeff": [
+        805,
+        12,
+        32,
+        32
+      ],
+      "a64": [
+        805,
+        5,
+        64,
+        64
+      ],
+      "basis": [
+        5,
+        4
+      ],
+      "mean": [
+        1,
+        12,
+        1,
+        1
+      ],
+      "std": [
+        1,
+        12,
+        1,
+        1
+      ]
+    },
+    "old_orientation_augmentation_bug_confirmed": true,
+    "no_development_training": true,
+    "test_accessed": false,
+    "preflight_weights_retained": false
+  },
+  "no_test_access": true,
+  "source_sha256": {
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\p46_haar_d4_controlled_20261008.py": "624862a26420a4c8c70a670c6d2c85a022c819573a69ec04ac5ee44f9d723295",
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\psprd_p40_a64_haar_diffusion_protocol_20261002.json": "efa6f79f1c768d0a85c6a51ed4a788fb3dad8481f7c8c48d3885cb47c2c9282c",
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\psprd_p40_a64_haar_diffusion_train_20261002\\a64_haar_diffusion.pt": "60f8d7a39cfb64ffb994dc6e18dd2b2e54b1d3d3dab0e2efd8f3926fa025f346",
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\psprd_p119_p46_independent_n64_20261003\\samples_and_latents.pt": "9cd7a1d306f5920e47fdb30afaabbeee059224ae671828fb95163e084ce93489",
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\chikusei_4d_targets_batched_20260930\\targets.pt": "95a9c76c3a5a4db3fcba03d82e7c41aa130903dfe3f780f1d8005961b1b68139",
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\p46_haar_d4_preflight_20261008\\training_bank.pt": "08bf0a02eb0bd22f95f6c1877e4b77a6c6fb919b82acd67649c6ca13b2dd5d1d",
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\p46_haar_d4_preflight_20261008\\canonical_base64.pt": "6d4dc7178049562898a0f43b4dd2f55aae9dc90633a1b379c3c6e2606c316463",
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\psprd_p40_a64_haar_diffusion_train.py": "d37348f69de22d88714bd7490ab8354d4af1dff52e2eae2c19d624c8c356c7b3",
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\psprd_p39_a64_haar_tangent_audit.py": "32210bbb46b89386dc3da0403768fee918e2654b2915570329a4d90f14996298",
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\psprd_p41_a64_ddpm_sampler_review.py": "cba88470aa04c7cba00512e2c442f2452759057c3c537f064abd299b78443337",
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\psprd_p35_32to64_node_exchange_audit.py": "ed746a68b6cd074573d7cfc55d940a94172d9b37f30fefa5c88b86b5a9de8e40",
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\psprd_p0_multiscale_audit.py": "7087158c34b7db6f587ca377ea3387db4c1336fe0ee46cf8d2ce5897d4d6d253",
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\psprd_p1_16to32_train_review.py": "99c281c4bc7924f45cbf6badb98c59e200ed77e553e0a0365484ec79145523d5",
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\chikusei_5e_affine_preflight.py": "2d82db3d2fa3dfe091b3de9d753237b5f81fa0c01806cc5bc70b60813f2a01c3",
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\paper_p46_independent_candidate_freeze_20261003.json": "50fa4e1aa7fc7cd3a44562f56c224f9615e1d597fa245b3629aa3b20e2e6700d",
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\chikusei_global_token_prior_train_20260930\\checkpoint_step3000.pt": "f5e3ddf430d9917d760c9965016ecda864c51ed1b2eb4895f862ea6d2bcc8cb9",
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\chikusei_train_20k_20260930\\checkpoint_step12800.pt": "ddb7ed4bc904b830866cc305ff12b5117023e6e6569abf74ebdbcf44a0f84d58",
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\chikusei_layout_codebook_preflight_20260930\\codebook.pt": "717aa3b0a965f52bea99518c7b3b38de4bd9f575be0c7a34b6d349fcd240454d",
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\external_comparison_deployment_20261007\\ldm_hsi_pipeline_20261008.py": "deb5870f9f6725557f1cde241de348450932968fb98fe48c3bb9583f59b9572d",
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\external_comparison_deployment_20261007\\unmixdiff_adm_common_review.py": "01a2507eb2f878cfb9a3308fa31badd7fbe198bced9d308a8a882b39aaa6b168",
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\run_unmix_aligned_evaluation_20261007.py": "e04f4fd3c3a49f89f5ac43a47979dd017f47bdafd7b7b3959313351e0f31cf17",
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\chikusei_128_coordinates_20260930.json": "1a43e2b220f3e3f9ec1f2736ea41d976c1e3af15e82b18827e66930afd4a9602",
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\unmix_aligned_evaluation_20261007\\input_and_evaluator_binding.json": "2b4e7dd21f25724c0bdd6e6d74b2c882ac51365a95a9cf067dca78638b23d749",
+    "assets/projects\\2026-09-09\\gmail-plugin-gmail-openai-curated-remote-2\\hsi_stage_audit\\unmix_aligned_evaluation_20261007\\fixed_features_and_mean_spectra.npz": "80ae2ffff845a8ebdc9a6c0a3eec6c94a59d8ec45dfa54d51f7c89ccfd505201"
+  }
+}

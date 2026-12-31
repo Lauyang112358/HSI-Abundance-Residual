@@ -1,0 +1,29 @@
+{
+  "status": "frozen_before_fit",
+  "purpose": "Test whether train-only five-endmember simplex representation preserves unseen Chikusei development spectra before diffusion training",
+  "source_scene": "assets/scene.npy",
+  "source_split": "pipeline/split.json",
+  "source_zip_sha256": "7bba5c9419a1ca6dbd930016bbeb6445c2286d019d0061daf1218ffa341b5e47",
+  "seed": 93013,
+  "train_pixels_per_parent_256_block": 64,
+  "dev_pixels_per_parent_256_block": 1024,
+  "normalization": "per-band train sampled p01-p99, clip to [0,1]; dev never changes normalization",
+  "orders": [
+    5,
+    9
+  ],
+  "nmf_max_iter": 500,
+  "simplex_alternations": 5,
+  "simplex_fista_steps": 200,
+  "dev_patch": "center 128x128 of each of nine development 256x256 parent blocks",
+  "gate": {
+    "mean_dev_rmse5_max": 0.1,
+    "rmse5_over_rmse9_max": 1.25,
+    "mean_dev_sam5_deg_max": 8.0,
+    "hf_ratio5_min": 0.8,
+    "hf_ratio5_max": 1.2,
+    "all_finite": true,
+    "simplex_error_max": 0.0001
+  },
+  "interpretation": "Pass permits real-data training preflight; failure stops the 5E/4D branch for this dataset. Oracle decoding cannot establish generative quality. Sealed test pixels are never read."
+}

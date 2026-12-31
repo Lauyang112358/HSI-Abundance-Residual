@@ -1,0 +1,24 @@
+{
+  "status": "frozen_before_fit",
+  "purpose": "Single-factor test: allow a fixed 0.10 coefficient slack on the same train-only five endmembers; check whether four generative degrees of freedom recover missing spectra",
+  "parent_result": "chikusei_5e_representation_20260930/complete.json",
+  "same_endmembers": true,
+  "coefficient_bounds": [
+    -0.1,
+    1.1
+  ],
+  "coefficient_sum": 1,
+  "solver_steps": 300,
+  "development": "same nine spatially separated center 128x128 patches",
+  "gate": {
+    "mean_dev_rmse_affine_over_9e_max": 1.25,
+    "mean_dev_rmse_affine_over_5e_max": 0.9,
+    "mean_dev_sam_deg_max": 8.0,
+    "outside_unit_band_fraction_max": 0.01,
+    "mean_outside_unit_violation_max": 0.0001,
+    "hf_ratio_min": 0.8,
+    "hf_ratio_max": 1.2,
+    "all_finite": true
+  },
+  "interpretation": "Pass only permits generator training preflight; this is an oracle reconstruction using real input spectra, not unconditional generation. Sealed test pixels remain unopened."
+}

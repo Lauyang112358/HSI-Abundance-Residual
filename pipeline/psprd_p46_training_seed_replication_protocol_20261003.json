@@ -1,0 +1,44 @@
+{
+  "status": "frozen_before_replication_training",
+  "question": "Does the fixed P46 half-strength A64 detail graft retain its paired effect across three independently trained global-plus-detail chains?",
+  "training_source": "psprd_p40_a64_haar_diffusion_train.py",
+  "training_source_sha256": "d37348f69de22d88714bd7490ab8354d4af1dff52e2eae2c19d624c8c356c7b3",
+  "source_protocol": "psprd_p40_a64_haar_diffusion_protocol_20261002.json",
+  "source_protocol_sha256": "efa6f79f1c768d0a85c6a51ed4a788fb3dad8481f7c8c48d3885cb47c2c9282c",
+  "target_file": "chikusei_4d_targets_batched_20260930/targets.pt",
+  "target_sha256": "95a9c76c3a5a4db3fcba03d82e7c41aa130903dfe3f780f1d8005961b1b68139",
+  "p39_result": "psprd_p39_a64_haar_tangent_audit_20261002/complete.json",
+  "p39_result_sha256": "08504c4d5986194e38f776234d22deca484f31f8a9b99c28cfaa5ff3d6687ea7",
+  "chain_combinations": [
+    {
+      "name": "main",
+      "global_samples": "chikusei_strict_n64_confirm_20260930/latent_samples.pt",
+      "global_samples_sha256": "3e0c7f27f6042261dc7746dd4dfecd861d6bcd42d92f8a25c9b572b2947d3b3c",
+      "detail_checkpoint": "psprd_p40_a64_haar_diffusion_train_20261002/a64_haar_diffusion.pt",
+      "detail_checkpoint_sha256": "60f8d7a39cfb64ffb994dc6e18dd2b2e54b1d3d3dab0e2efd8f3926fa025f346",
+      "detail_training_seed": 10240001
+    },
+    {
+      "name": "replica_10111",
+      "global_samples": "chikusei_paper_replica_seed10111_n64_20261001/latent_samples.pt",
+      "global_samples_sha256": "265523c28dcee7f3118d1deffad77f89ee0b9cf29cf86291b076b517fa3c7989",
+      "detail_training_seed": 10241111,
+      "training_output": "psprd_p46_a64_replica_10111_train_20261003"
+    },
+    {
+      "name": "replica_10112",
+      "global_samples": "chikusei_paper_replica_seed10112_n64_20261001/latent_samples.pt",
+      "global_samples_sha256": "459bf861223e73f285dd9175090fcccd7f36ecf3abd09c7d3f8944c6ef2d842b",
+      "detail_training_seed": 10241112,
+      "training_output": "psprd_p46_a64_replica_10112_train_20261003"
+    }
+  ],
+  "training_rule": "For the two new seeds, run the unchanged P40 training source on the same train-only abundance/Haar bank. Change only the seed controlling initialization, sample visits, D4 transforms, timesteps, and training noise. Keep 3000 updates, batch8, AdamW, learning rate0.0002, EMA0.999, all losses and final EMA. Retain the final checkpoint regardless of the original standalone real-parent n8 screening result; that screen is descriptive, not the P46 graft decision.",
+  "sampling_rule": "Each global chain uses its existing 64 saved full-DDPM base latents. Use the same P46 half-strength gain0.5, full1000-step A64 reverse process, fixed detail noise seed schedule, fixed five-endmember decoder, and paired base/graft evaluation. No checkpoint selection, threshold tuning, or test access.",
+  "evaluation_reference": "Same all36 Chikusei development patches and train-only evaluator as P119; three training chains are the independent model replicates, not 192 independent models.",
+  "gates_source": "psprd_p119_p46_independent_n64_protocol_20261003.json",
+  "gates_source_sha256": "68bb389e939567192724eec5010b30aa9821bd089a57102a2fddbd36cb4593f6",
+  "fixed_detail_seed_first_batch": 10034001,
+  "fixed_detail_seed_rule": "10034001 plus batch index0..3, identical across all three trained A64 models",
+  "claim_boundary": "Training-seed robustness on the old development split. Does not restore first-unseen Chikusei test status or establish cross-paper SOTA."
+}

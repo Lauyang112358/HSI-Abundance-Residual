@@ -1,0 +1,29 @@
+{
+  "status": "frozen_before_training",
+  "purpose": "Test whether stochastic 16-to-32 tangent-residual diffusion preserves detail better than an equal-architecture deterministic residual regressor",
+  "p0_result": "psprd_p0_multiscale_audit_20261002/complete.json",
+  "target_file": "chikusei_4d_targets_batched_20260930/targets.pt",
+  "target_sha256": "95a9c76c3a5a4db3fcba03d82e7c41aa130903dfe3f780f1d8005961b1b68139",
+  "arms": ["deterministic", "stochastic_diffusion"],
+  "updates_per_arm": 800,
+  "effective_batch": 16,
+  "training_seed": 10203201,
+  "data_seed": 10203202,
+  "noise_seed": 10203203,
+  "sample_seed": 10203204,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.0001,
+  "gradient_clip": 1.0,
+  "ema": 0.999,
+  "diffusion_steps": 1000,
+  "review_batch": 12,
+  "gates": {
+    "spectral_l1_additive_tolerance": 0.002,
+    "conditional_diversity_min": 0.1,
+    "conditional_diversity_max": 2.5,
+    "copy_ratio_to_real_development_min": 0.5
+  },
+  "next_stage": "Only a joint numerical and visual pass authorizes adding the 32-to-64 residual scale.",
+  "sealed_test_pixels_accessed": false,
+  "claim_boundary": "Single-seed train/development mechanism screen; not a free HSI generation or paper result."
+}

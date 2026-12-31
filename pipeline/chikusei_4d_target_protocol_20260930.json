@@ -1,0 +1,26 @@
+{
+  "status": "frozen_before_encoding",
+  "purpose": "Encode only frozen Chikusei 128x128 train/development coordinates into bounded-affine 5E coefficients for 4D diffusion; sealed test remains unopened",
+  "coordinate_manifest": "chikusei_128_coordinates_20260930.json",
+  "representation_protocol": "chikusei_5e_affine_protocol_20260930.json",
+  "representation_result": "chikusei_5e_affine_20260930/complete.json",
+  "endmembers": "chikusei_5e_representation_20260930/endmembers_5.npy",
+  "normalization": "chikusei_5e_representation_20260930/train_normalization.npz",
+  "train_count": 805,
+  "development_count": 36,
+  "coefficient_bounds": [
+    -0.1,
+    1.1
+  ],
+  "coefficient_sum": 1,
+  "solver_steps": 300,
+  "tangent_basis": "deterministic SVD basis of zero-sum subspace of R5",
+  "latent_scale": "per channel train-only 99.5 percentile absolute tangent coordinate, floor 0.05",
+  "quality_gate": {
+    "all_finite": true,
+    "coefficient_sum_max_error": 0.0001,
+    "development_outside_unit_fraction_max": 0.01,
+    "development_mean_violation_max": 0.0001
+  },
+  "interpretation": "Passing validates data-target construction, not learned generation. Samples are overlapping crops from one source scene."
+}
