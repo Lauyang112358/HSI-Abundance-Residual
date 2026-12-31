@@ -1,0 +1,53 @@
+{
+ "files": {
+  "assets/pavia/targets.pt": [
+   261310508,
+   "09dfe6018815731fe5faf0fba80a53e84c9e3ae18f11b8a3a664e89b12144e68"
+  ],
+  "assets/pavia/scores.json": [
+   1439,
+   "5ffc878619d67c916046aba27abbc4e575c579bf85c4798d51c52dbc52d133fe"
+  ],
+  "assets/pavia/samples_00.pt": [
+   13649808,
+   "4ab3fdff67ac20fc7eda646134d56816df91abc36a40747205ef90e612b744e6"
+  ],
+  "assets/pavia/samples_08.pt": [
+   13649808,
+   "661e7d96c0a60558180f9c094e2ec72adcbed1363e82c38564a2b68ab9d21bd1"
+  ],
+  "assets/pavia/samples_16.pt": [
+   13649808,
+   "b8ccaada7ebc55655fb5bf9ddf8b646f7d0a44366b31c88ba1ab5f8842e822f6"
+  ],
+  "assets/pavia/samples_24.pt": [
+   13649808,
+   "a9bdeeb5d27fd481caf55d346dda62f378ea60232897a6ec4e3fa006bdc48f55"
+  ],
+  "assets/pavia/samples_32.pt": [
+   13649808,
+   "cdc52a727695c911988894adb65e67ac60c81efe17ddfdba9dd1503e45d65e0a"
+  ],
+  "assets/pavia/samples_40.pt": [
+   13649808,
+   "1329ae3e190a1d19e111277a9e36fbe6307a147fb90bf9304b5e45308c63513f"
+  ],
+  "assets/pavia/samples_48.pt": [
+   13649808,
+   "fd86afd78310b10e5271efb61973d3dd478f2f4083210d7d9c6b3983cb7434c0"
+  ],
+  "assets/pavia/samples_56.pt": [
+   13649808,
+   "c54bf1ac4673a1f4b329dffbbf42b0cd18525cc9896038bf2c934da796bad025"
+  ]
+ },
+ "parts": {
+  "pavia-cache.zip.000": "37c00d9d8a5cda71bdcf645032248d439f2ff8833de9330149743db3231c7619",
+  "pavia-cache.zip.001": "00555308d552f54c44e996f26a393f65d0eee2da7cf562f802ebb7bb79125903",
+  "pavia-cache.zip.002": "0d17bf86de416dc7fea013136064db3c66239d3bb2233edda08c87be1c93dea0",
+  "pavia-cache.zip.003": "62aab2d5f36f4f4324f86867bb01068898774316472bba0e1fb5474a452058fe",
+  "pavia-cache.zip.004": "40cd0b01dadc5721a95f58ed184580c1e0a75f6218b738fafd6c901c9cecbc33",
+  "pavia-cache.zip.005": "45a132a8a989501b5a2804e985b05be4d79d44d3ad6fa83fb4eebf6a15296440",
+  "pavia-cache.zip.006": "0cf9fc7ce1efee0063b6c34e2e023d40c299be6ed15e823d841fb098ad8a5fcb"
+ }
+}

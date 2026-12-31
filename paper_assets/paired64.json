@@ -1,0 +1,17 @@
+{
+ "files": {
+  "assets/paired64/samples_and_latents.pt": [
+   19860096,
+   "9cd7a1d306f5920e47fdb30afaabbeee059224ae671828fb95163e084ce93489"
+  ],
+  "assets/paired64/complete.json": [
+   2176,
+   "ea543b1fe384f234cc2c0f8b50faeaa91cb0a28e376e15f77860158daa1e46a9"
+  ]
+ },
+ "parts": {
+  "paired64.zip.000": "503c801f3cd5f94b27f9833b267351f2aeff5a6c691bdefc70a024a8cd6d0b9c",
+  "paired64.zip.001": "71dc5d01198a5022229367526d3ed8561b33cf241809f522da319bbcff3c6bbd",
+  "paired64.zip.002": "5adee3d6c76405874685ba4329d5bfd1a47cc593aa04ae553ae5fd0af8830bd3"
+ }
+}

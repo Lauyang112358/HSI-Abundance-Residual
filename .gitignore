@@ -15,3 +15,7 @@ weights/
 *.key
 *.log
 runs/
+
+support/diagnostics/
+work/pretrained_layout_20261012/
+work/TerraDiT-main/

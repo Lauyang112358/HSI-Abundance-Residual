@@ -1,0 +1,26 @@
+{
+ "files": {
+  "assets/pavia/layout/endpoint.pt": [
+   3389718,
+   "c416e495f1e34dfb3f5273f4b7789603733ce262f99400f309c935e2e79e7339"
+  ],
+  "assets/pavia/detail/endpoint.pt": [
+   18882762,
+   "38d4ca1fb264f88a7ee3a48f134e518e52501dfb74a3492b2e569f5e3cf6b83e"
+  ],
+  "assets/pavia/scene/endpoint.pt": [
+   391498222,
+   "9f2fb5dbbcb9b4ca612d6bbb3e929fe1d2668b7f6f48b5f7c975b523ee04d2db"
+  ]
+ },
+ "parts": {
+  "pavia-ema.zip.000": "a5e4ecb85466ba1961e3e6be83ae4320dd596c81a9d9e6ba1e7a9f4f116ecf83",
+  "pavia-ema.zip.001": "3e303d8a5beba0a3ec8d6cf52381907bfaeab3292ead0058e03dafb32e7e6f39",
+  "pavia-ema.zip.002": "851f24195e761e4109c64e8634d3b1e8dfcb36eb21f6f67fc4f482102f2540ab",
+  "pavia-ema.zip.003": "df6ef5a38d3bfdfa0bb758e1c6a3d8444cd0ad6da61415d6f66b3c16afbbf5c9",
+  "pavia-ema.zip.004": "17232929c514bca71874aaf7a0b2faff672d037751c0884b80c443b7fc286ba0",
+  "pavia-ema.zip.005": "e1f1709a474a4e4ff1f3e858b7c3d6b094fdd6f27303a63ad9f9e17f41542e70",
+  "pavia-ema.zip.006": "24452bd1e9f9303039ac4843ee4c673f58171651c2b163dd6c6c429d379daabe",
+  "pavia-ema.zip.007": "6b57584651c6adb59f17b244fba147a514cdfd13cc689cfad210c5f1932b9e8a"
+ }
+}

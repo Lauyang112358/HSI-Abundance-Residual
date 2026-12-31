@@ -1,0 +1,60 @@
+{
+ "files": {
+  "pipeline/chikusei_global_token_prior_train_20260930/checkpoint_step3000.pt": [
+   10183324,
+   "f5e3ddf430d9917d760c9965016ecda864c51ed1b2eb4895f862ea6d2bcc8cb9"
+  ],
+  "pipeline/chikusei_layout_codebook_preflight_20260930/codebook.pt": [
+   1725275,
+   "717aa3b0a965f52bea99518c7b3b38de4bd9f575be0c7a34b6d349fcd240454d"
+  ],
+  "pipeline/psprd_p40_a64_haar_diffusion_train_20261002/a64_haar_diffusion.pt": [
+   37640144,
+   "60f8d7a39cfb64ffb994dc6e18dd2b2e54b1d3d3dab0e2efd8f3926fa025f346"
+  ],
+  "pipeline/chikusei_train_20k_20260930/checkpoint_step12800.pt": [
+   1565723586,
+   "ddb7ed4bc904b830866cc305ff12b5117023e6e6569abf74ebdbcf44a0f84d58"
+  ],
+  "pipeline/chikusei_4d_targets_batched_20260930/targets.pt": [
+   220469252,
+   "95a9c76c3a5a4db3fcba03d82e7c41aa130903dfe3f780f1d8005961b1b68139"
+  ]
+ },
+ "parts": {
+  "abundance.zip.000": "c8114ca4415346167eb7d7d42d296899ec73234d8bc32b5745f20d4b8ac265e2",
+  "abundance.zip.001": "72373fac230ae429c7e35f7b7203200583d008f5fc4316a354877f750d519053",
+  "abundance.zip.002": "2a861b6506b9b1c6fe03648a92cf1dc4cdd8700af25fc9703fe8936748d3a264",
+  "abundance.zip.003": "9b3ce976d7cdd4943e25f3d1f76e7127e225e47b7767e8fb3cb12c4a282b6ecf",
+  "abundance.zip.004": "f2d0a49cbe447c7939f557711c33646adbcbe14919a31562356e1ce028349b72",
+  "abundance.zip.005": "c75f83df6c704f54f6102dac530cc1c2f883a4017fbe52d96587cddaaa008112",
+  "abundance.zip.006": "7bf59896ce5ee1ce8605a810c97d7ef11bb73d4e6fbbc3c2cbe1728ec790e23e",
+  "abundance.zip.007": "7fba2513af9e5260896cc998a3a6b330b3f7ff73978e0af2737487e215ec2909",
+  "abundance.zip.008": "b27b84af8a0774f39019e1c1d74634d019c92da9d8428a35aa2b7aee77c91a73",
+  "abundance.zip.009": "a0772e71b882622575cd0ab73a043bb091fdf06184d9ed5dc13c58a21b99ebbb",
+  "abundance.zip.010": "7e3349cd0d1c309ed71caa17f2d7d956f36b829ccd1630bf1ac225d353926da5",
+  "abundance.zip.011": "ebc9ea8fd71ded5a0d9b5ec3d2f5bfedb77b58c5035aa2f795f765153af6064c",
+  "abundance.zip.012": "463a5b5c153cc2e1ea9d89e5f03d38213d288d4121df52c7b6e882d76faea0a5",
+  "abundance.zip.013": "2618849e0c26e40cadb0f38bddaafb27eef9e97a5a50f3917fc379e429a2b06a",
+  "abundance.zip.014": "1cf7ada17fd22987f4645e0dade0e6c9f1ba18f2905083e6d9eb8bc70bcd244c",
+  "abundance.zip.015": "9b60e381a70b56c727bb3cb2afee4b38d9f4531fcd22f5a9b3cd0f6b6d80c6d8",
+  "abundance.zip.016": "7f4249318df608b9b06c996ddc95020b0e11f38db6aae2c117d4261c216eb6ff",
+  "abundance.zip.017": "e5abad0907448fd25ee6f9692d0374bccbbaec3d00fa5e4da35e096d47d574b4",
+  "abundance.zip.018": "16d6b8b32dd5a01428b988a601c4a250ee3ed7a53e3e848c987c5b4c288f9216",
+  "abundance.zip.019": "53f69b9075babcbe5935c1dda6e39750ab1af99163cebe8c9477f316305540b2",
+  "abundance.zip.020": "64f6f8f949022808f014dadd39563e9ca3ab8a2d86e9b9b4a7110ca77dc3fc59",
+  "abundance.zip.021": "8b73ca27d21797f820f71eca91726e99d0150e4a56407963180c675d0c79f013",
+  "abundance.zip.022": "edcbaf6dd9aba89b65e398c04f5cb5ca296df04e30fd9fe5826e0253b77bacf7",
+  "abundance.zip.023": "50af16ecffc86a04de074bdf83000a296b6e0ad0cef1dc0a9b885e1f174d502b",
+  "abundance.zip.024": "3853f44f00fcc6135c0f029d54611e9a6dd07c7334346b473f7623ac2e79d0c1",
+  "abundance.zip.025": "9f8db5151cae5b43ffa373acfd19a598af00e86803f537785f860c14c83c90de",
+  "abundance.zip.026": "fd7cf8277aa0404a9bb8c5a01a2c2b861b75d856ae60881fc95be18274e309d9",
+  "abundance.zip.027": "ed8806365341fa1e1a924893e044611456f9d38baba1f1b4853b068c38f351e0",
+  "abundance.zip.028": "cfac7d7d6b93ef446fda5ad306b502ace8fa17ae4b8b25d44a1fda37627e0004",
+  "abundance.zip.029": "309333522d7bb88edc76a6c3b7ed4575ef459aa2ae248428306df0fb81267665",
+  "abundance.zip.030": "d54a4a3b1b966ad82eb75a539c4a8d3257e0f982ffd0c2e6ebc2f17ebf26caba",
+  "abundance.zip.031": "fe65339dbd5908ce536b8368bd971bedfbf86554b138b1b11e895ab6dd24dec7",
+  "abundance.zip.032": "3a1c01cbe0870b6104fa9ca8e9c6d28744fe9351dd6f21bc4a03c084116e1cca",
+  "abundance.zip.033": "faefff370a8e33acb8e742b5fcb2bc6fd8647553b05bd59cc9be1b70dba81644"
+ }
+}

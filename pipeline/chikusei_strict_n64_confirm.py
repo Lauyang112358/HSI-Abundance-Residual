@@ -47,7 +47,7 @@ def descriptors(cubes):
 
 def reference_features(target, coords):
     source = json.loads((HERE / "chikusei_5e_representation_protocol_20260930.json").read_text(encoding="utf-8"))
-    scene = np.load(source["source_scene"], mmap_mode="r")
+    scene = np.load(__import__("os").environ.get("CHIKUSEI_SCENE", source["source_scene"]), mmap_mode="r")
     low = target["spectral_low"].numpy()
     span = np.maximum((target["spectral_high"] - target["spectral_low"]).numpy(), 1e-6)
     train_features = []

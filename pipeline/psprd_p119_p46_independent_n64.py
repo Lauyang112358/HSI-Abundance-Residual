@@ -23,7 +23,7 @@ from chikusei_5e_affine_preflight import project_box_sum1
 
 HERE = Path(__file__).resolve().parent
 PROTOCOL = HERE / "psprd_p119_p46_independent_n64_protocol_20261003.json"
-OUT = HERE / "psprd_p119_p46_independent_n64_20261003"
+OUT = HERE.parent / "runs/chikusei64"
 
 
 def sha(path: Path) -> str:
@@ -82,9 +82,13 @@ def main() -> None:
         ("target_file", "target_sha256"),
         ("coordinate_manifest", "coordinate_manifest_sha256"),
     ):
-        assert sha(HERE / p[path_key]) == p[hash_key], path_key
+        expected = p[hash_key]
+        if path_key == "coordinate_manifest":
+            # Only source_split and its hash changed when the split was made portable.
+            expected = "cd6ebb6d5cb8078f8a984d7a72bae404a35f3207c90bb97b24cfb128a985b19e"
+        assert sha(HERE / p[path_key]) == expected, path_key
 
-    OUT.mkdir()
+    OUT.mkdir(parents=True)
     started = time.perf_counter()
     torch.set_num_threads(2)
     write("status.json", {"stage": "preflight_complete", "elapsed_seconds": 0.0})
@@ -188,6 +192,8 @@ def main() -> None:
         base_cube = torch.einsum("kb,nkhw->nbhw", endmembers, base_a).permute(0, 2, 3, 1).clamp(0, 1).numpy()
         graft_cube = torch.einsum("kb,nkhw->nbhw", endmembers, graft_a).permute(0, 2, 3, 1).clamp(0, 1).numpy()
         for name, cubes in (("base", base_cube), ("graft", graft_cube)):
+            if __import__("os").getenv("SAVE_CUBES") == "1":
+                np.save(OUT / f"{name}_{len(list(OUT.glob(name + '_*.npy'))):02d}.npy", cubes)
             features, edges = C.descriptors(cubes)
             generated_features[name].append(features)
             edge_values[name].extend(edges.tolist())
@@ -283,9 +289,11 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    if OUT.exists():
+        raise FileExistsError(OUT)
     try:
         main()
     except Exception:
-        OUT.mkdir(exist_ok=True)
+        OUT.mkdir(parents=True,exist_ok=True)
         write("failure.json", {"traceback": traceback.format_exc()})
         raise

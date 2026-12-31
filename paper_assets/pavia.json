@@ -1,0 +1,14 @@
+{
+  "seed": 2026101911,
+  "sample_seed": 202610191000,
+  "updates": {
+    "layout": 3000,
+    "scene": 12800,
+    "detail": 3000
+  },
+  "ema": {
+    "layout": 0.0,
+    "scene": 0.9995,
+    "detail": 0.999
+  }
+}
